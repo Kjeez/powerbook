@@ -31,15 +31,12 @@ export default function HeroBanner() {
     >
       <div className="hb-track" style={{ transform: `translateX(-${i * 100}%)` }}>
         {BANNERS.map((b, k) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={b.src}
-            src={b.src}
-            alt={b.alt}
-            className="hb-slide"
-            loading={k === 0 ? "eager" : "lazy"}
-            aria-hidden={k !== i}
-          />
+          <picture key={b.src} className="hb-slide" aria-hidden={k !== i}>
+            {/* Phone-size (1080×1350) version of each banner */}
+            <source media="(max-width: 720px)" srcSet={b.src.replace("/banners/", "/banners/mobile/").replace(".jpg", "-mobile.jpg")} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={b.src} alt={b.alt} loading={k === 0 ? "eager" : "lazy"} />
+          </picture>
         ))}
       </div>
       <button type="button" className="hb-arrow hb-prev" aria-label="Previous banner" onClick={() => setI((i - 1 + n) % n)}>
