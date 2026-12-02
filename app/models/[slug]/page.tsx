@@ -8,10 +8,11 @@ import FloatingCTA from "@/components/FloatingCTA";
 import ModelCard from "@/components/ModelCard";
 import ProductGallery from "@/components/ProductGallery";
 import { CallIcon, CheckIcon } from "@/components/icons";
-import DownloadLinks, { ModelDownloadLinks } from "@/components/DownloadLinks";
+import { ModelDownloadLinks } from "@/components/DownloadLinks";
 import { SITE, wa } from "@/lib/site";
 import {
   BASE_INCLUDED,
+  catalogueUrl,
   MODELS,
   VARIANTS,
   getModel,
@@ -117,16 +118,15 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
               </div>
 
               {/* Downloads */}
-              <div className="pd-downloads">
-                <span className="pd-dl-label">Download {m.name}</span>
-                <div className="pd-dl-row">
-                  <ModelDownloadLinks m={m} />
+              {/* Only this product's own photos, videos and catalogue */}
+              {media.length || catalogueUrl(m) ? (
+                <div className="pd-downloads">
+                  <span className="pd-dl-label">Download {m.name}</span>
+                  <div className="pd-dl-row">
+                    <ModelDownloadLinks m={m} />
+                  </div>
                 </div>
-                <span className="pd-dl-label" style={{ marginTop: 14 }}>All products</span>
-                <div className="pd-dl-row">
-                  <DownloadLinks variant="page" />
-                </div>
-              </div>
+              ) : null}
               {m.branded ? (
                 <p className="pd-note" style={{ color: "var(--red)" }}>
                   Brand artwork (logo, colours) is supplied by you and applied to order — this is a
