@@ -103,7 +103,6 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
                 {m.variants.map((v) => (
                   <div className="vpill" key={v}>
                     <b>{VARIANTS[v].code}</b> <span>{VARIANTS[v].name}</span>{" "}
-                    {modelPrice(m) ? null : <em>{inr(VARIANTS[v].price)}</em>}
                   </div>
                 ))}
               </div>

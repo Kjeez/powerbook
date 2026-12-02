@@ -49,9 +49,6 @@ function VariantCard({ id }: { id: VariantId }) {
       <div className="vcode">{v.code}</div>
       <h3>{v.name}</h3>
       <p className="vsub">{v.blurb}</p>
-      <div className="vprice">
-        {inr(v.price)} <small>onwards</small>
-      </div>
       <ul className="vlist">
         {v.features.map((f) => (
           <li key={f}>
