@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Model, VARIANTS, isVideoFile, mediaUrl, modelMedia, priceShort } from "@/lib/models";
+import { Model, VARIANTS, isVideoFile, mediaUrl, modelMedia, modelPriceLabel } from "@/lib/models";
 import { ArrowIcon } from "./icons";
 
 export default function ModelCard({
@@ -10,7 +10,7 @@ export default function ModelCard({
   featured?: boolean;
 }) {
   const vs = m.variants.map((v) => VARIANTS[v].code).join(" · ");
-  const price = priceShort(m.variants);
+  const price = modelPriceLabel(m);
   const still = [m.img, ...(m.gallery ?? [])].find(Boolean);
   const hero = still || modelMedia(m)[0];
 

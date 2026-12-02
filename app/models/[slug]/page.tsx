@@ -17,7 +17,8 @@ import {
   getModel,
   inr,
   modelMedia,
-  priceLabel,
+  modelPrice,
+  modelPriceLabel,
   relatedModels,
 } from "@/lib/models";
 
@@ -85,9 +86,14 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
               <h1>{m.name}</h1>
               <p className="pd-tag">{m.tag}.</p>
               <div className="pd-price">
-                {priceLabel(m.variants)}
+                {modelPrice(m) ? (
+                  <small style={{ display: "block", fontSize: ".72rem", letterSpacing: ".12em", textTransform: "uppercase", marginBottom: 4 }}>
+                    Best price
+                  </small>
+                ) : null}
+                {modelPriceLabel(m)}
                 <small style={{ display: "block", fontSize: ".8rem", marginTop: 4 }}>
-                  final price varies by material &amp; branding
+                  {modelPrice(m) ? "GST extra as applicable" : "Call or WhatsApp us for a quote"}
                 </small>
               </div>
               <p className="pd-desc">{m.desc}</p>
@@ -97,7 +103,7 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
                 {m.variants.map((v) => (
                   <div className="vpill" key={v}>
                     <b>{VARIANTS[v].code}</b> <span>{VARIANTS[v].name}</span>{" "}
-                    <em>{inr(VARIANTS[v].price)}</em>
+                    {modelPrice(m) ? null : <em>{inr(VARIANTS[v].price)}</em>}
                   </div>
                 ))}
               </div>

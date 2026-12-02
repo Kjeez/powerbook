@@ -75,7 +75,8 @@ const WHY = [
 /** "K-4 Beige.mp4" -> "K4 Beige", "WhatsApp Video ... 20.21.00.mp4" -> "Studio clip" */
 function videoTitle(name: string, i: number): string {
   if (/^whatsapp/i.test(name)) return `Studio clip ${i}`;
-  if (/^pouch/i.test(name)) return "3 Fold Finger Lock + Pouch";
+  if (/^pouch/i.test(name)) return "K19 Finger Lock 3 Fold Pouch";
+  if (/^K-19/i.test(name)) return "K19 Finger Lock 3 Fold Pouch (2)";
   return name.replace(/\.mp4$/i, "").replace(/^K-(\d+)/i, "K$1");
 }
 
@@ -199,8 +200,8 @@ export default function HomePage() {
             <span className="eyebrow">THE COLLECTION</span>
             <h2 className="serif">Explore every model</h2>
             <p className="lead">
-              Fourteen K-series Power Books — K1 through K14 — plus a matching pouch. Each
-              Power Book is available in the L1–L4 variants shown.
+              Every K-series Power Book, plus the K19 Finger Lock 3 Fold Pouch. Prices shown
+              are best prices, GST extra as applicable.
             </p>
           </div>
           {CATEGORIES.map((cat) => {

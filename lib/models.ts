@@ -65,6 +65,25 @@ export interface Model {
   videos?: string[];
 }
 
+/** Best price per model from the 2026-2027 price list (GST extra as applicable). */
+export const PRICES: Record<string, number> = {
+  k2: 4375,
+  k3: 3850,
+  k4: 3150,
+  k5: 2450,
+  k8: 1750,
+  k9: 1800,
+  k11: 2750,
+  k12: 2800,
+  k13: 3250,
+  k17: 1750,
+  pouch: 2575,
+};
+
+export function modelPrice(m: Model): number | undefined {
+  return PRICES[m.slug];
+}
+
 /** Files live in /public/media — names must match the disk filenames exactly. */
 export function mediaUrl(filename: string): string {
   return "/media/" + encodeURIComponent(filename);
@@ -80,7 +99,7 @@ export const LOGO_GLOW_SLUGS = ["k2", "k4", "k11", "k12", "k13"];
 export const GIFT_SET_SLUGS = ["k3", "k4", "k5", "k8", "k9"];
 
 /** Per-model pages split from the Om catalogue 2026-27 into public/catalogue. */
-const CATALOGUE_SLUGS = new Set(["k2", "k3", "k4", "k5", "k8", "k9", "k11", "k12", "k13", "pouch"]);
+const CATALOGUE_SLUGS = new Set(["k2", "k3", "k4", "k5", "k8", "k9", "k11", "k12", "k13", "k17", "pouch"]);
 export const FULL_CATALOGUE_URL = "/catalogue/powerbook-catalogue-2026-27.pdf";
 
 export function catalogueUrl(m: Model): string | null {
@@ -312,17 +331,29 @@ export const MODELS: Model[] = [
     videos: ["K-14.mp4"],
   },
   {
+    slug: "k17",
+    name: "K17",
+    category: "Premium",
+    variants: [1, 2, 3, 4],
+    img: "k17 image 1.jpg",
+    tag: "K-series Power Book",
+    extras: [],
+    branded: false,
+    desc: "K17 Power Book in grey canvas, with wireless charging and built-in cables.",
+    gallery: ["k17 image 2.jpg"],
+  },
+  {
     slug: "pouch",
-    name: "Pouch",
+    name: "K19 Finger Lock Pouch",
     category: "Premium",
     variants: [1, 2, 3, 4],
     img: "pouch image 1.png",
-    tag: "Accessory",
+    tag: "Finger Lock 3 Fold Pouch",
     extras: [],
     branded: false,
-    desc: "Matching Power Book pouch.",
+    desc: "K19 Finger Lock 3 Fold Pouch, with fingerprint lock and 16 GB pen drive.",
     gallery: ["pouch image 2.png", "pouch image 3.png"],
-    videos: ["pouch video.mp4"],
+    videos: ["pouch video.mp4", "K-19.mp4"],
   },
 ];
 
@@ -337,6 +368,12 @@ export const BASE_INCLUDED: { title: string; detail: string }[] = [
 
 export function inr(n: number): string {
   return "\u20B9" + n.toLocaleString("en-IN");
+}
+
+/** Model's best price from the price list, or "Price on request". */
+export function modelPriceLabel(m: Model): string {
+  const p = modelPrice(m);
+  return p ? inr(p) : "Price on request";
 }
 
 export function priceLabel(variants: VariantId[]): string {
