@@ -33,7 +33,8 @@ export default function Header() {
         {/* Desktop nav */}
         <nav className="nav-links">
           <Link href="/#featured">Products</Link>
-          <Link href="/#features">Why Power Book</Link>
+          <Link href="/#logo-glow">Logo Glow</Link>
+          <Link href="/#gift-sets">Gift Sets</Link>
           <Link href="/#custom">Corporate Gifting</Link>
           <Link href="/#gallery">Gallery</Link>
           <Link href="/#contact">Contact</Link>
@@ -94,6 +95,12 @@ export default function Header() {
               );
             })}
           </div>
+          <Link href="/#logo-glow" onClick={close}>
+            Logo Glow
+          </Link>
+          <Link href="/#gift-sets" onClick={close}>
+            Gift Sets
+          </Link>
           <Link href="/#custom" onClick={close}>
             Corporate Gifting
           </Link>

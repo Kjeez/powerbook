@@ -8,7 +8,7 @@ import FloatingCTA from "@/components/FloatingCTA";
 import ModelCard from "@/components/ModelCard";
 import ProductGallery from "@/components/ProductGallery";
 import { CallIcon, CheckIcon } from "@/components/icons";
-import DownloadLinks from "@/components/DownloadLinks";
+import DownloadLinks, { ModelDownloadLinks } from "@/components/DownloadLinks";
 import { SITE, wa } from "@/lib/site";
 import {
   BASE_INCLUDED,
@@ -113,7 +113,11 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
 
               {/* Downloads */}
               <div className="pd-downloads">
-                <span className="pd-dl-label">Downloads</span>
+                <span className="pd-dl-label">Download {m.name}</span>
+                <div className="pd-dl-row">
+                  <ModelDownloadLinks m={m} />
+                </div>
+                <span className="pd-dl-label" style={{ marginTop: 14 }}>All products</span>
                 <div className="pd-dl-row">
                   <DownloadLinks variant="page" />
                 </div>

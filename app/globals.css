@@ -383,3 +383,45 @@ h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.02em}
   .coll-head{flex-direction:column;gap:4px}
   .brand img{height:26px}
 }
+
+/* ---- Hero banner slider (client banners, Dec 2026) ---- */
+.hb{position:relative;border-radius:20px;overflow:hidden;background:#0b0f1e;box-shadow:var(--shadow-sm)}
+.hb-track{display:flex;transition:transform .7s var(--ease)}
+.hb-slide{flex:0 0 100%;width:100%;aspect-ratio:5/2;object-fit:cover;display:block}
+.hb-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--g900);font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.2);transition:.2s}
+.hb-arrow:hover{background:#fff;color:var(--red)}
+.hb-prev{left:14px}.hb-next{right:14px}
+.hb-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
+.hb-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.5);cursor:pointer;transition:.2s}
+.hb-dots button.on{background:#fff;width:22px;border-radius:6px}
+.hero-under{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;margin-top:22px}
+.hero-under .hero-feats{margin:0}
+@media (max-width:720px){
+  .hb{border-radius:12px}
+  .hb-slide{aspect-ratio:auto;height:auto;object-fit:contain}
+  .hb-arrow{width:30px;height:30px;font-size:1.2rem}
+  .hb-prev{left:6px}.hb-next{right:6px}
+  .hb-dots{bottom:6px}
+  .hb-dots button{width:6px;height:6px}.hb-dots button.on{width:14px}
+}
+
+/* ---- Film: caption + per-video download ---- */
+.film-grid{grid-template-columns:repeat(3,1fr)}
+.film-cap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.film-cap span{font-weight:600;color:#fff}
+.film-dl{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:#fff;border:1px solid rgba(255,255,255,.3);padding:5px 11px;border-radius:999px;transition:.2s;white-space:nowrap}
+.film-dl:hover{background:var(--red);border-color:var(--red)}
+.film-dl svg{width:13px;height:13px}
+@media (max-width:900px){.film-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.film-grid{grid-template-columns:1fr}}
+
+/* ---- Product page: download the photo/video on screen ---- */
+.pd-stage{position:relative}
+.pd-stage-dl{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--g900);background:rgba(255,255,255,.92);border:1px solid var(--line);padding:7px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:.2s;z-index:2}
+.pd-stage-dl:hover{color:var(--red);border-color:var(--red)}
+.pd-stage-dl svg{width:14px;height:14px}
+.pd-stage video + .pd-stage-dl{top:12px;bottom:auto}
+
+/* ---- Gallery with 9 product shots ---- */
+.gallery a{background:var(--g100)}
+.gallery img{object-fit:contain}

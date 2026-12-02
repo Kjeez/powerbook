@@ -74,6 +74,23 @@ export function isVideoFile(filename: string): boolean {
   return /\.mp4$/i.test(filename);
 }
 
+/** Models marked GLOW in the Om catalogue 2026-27 (LED logo-glow finish). */
+export const LOGO_GLOW_SLUGS = ["k2", "k4", "k11", "k12", "k13"];
+/** Models sold as boxed gift sets in the Om catalogue 2026-27. */
+export const GIFT_SET_SLUGS = ["k3", "k4", "k5", "k8", "k9"];
+
+/** Per-model pages split from the Om catalogue 2026-27 into public/catalogue. */
+const CATALOGUE_SLUGS = new Set(["k2", "k3", "k4", "k5", "k8", "k9", "k11", "k12", "k13", "pouch"]);
+export const FULL_CATALOGUE_URL = "/catalogue/powerbook-catalogue-2026-27.pdf";
+
+export function catalogueUrl(m: Model): string | null {
+  return CATALOGUE_SLUGS.has(m.slug) ? `/catalogue/powerbook-${m.slug}-catalogue.pdf` : null;
+}
+
+export function modelsBySlugs(slugs: string[]): Model[] {
+  return slugs.map((s) => MODELS.find((m) => m.slug === s)).filter((m): m is Model => !!m);
+}
+
 export function modelMedia(m: Model): string[] {
   const images = [m.img, ...(m.gallery ?? [])].filter(Boolean);
   const uniqueImages = Array.from(new Set(images));

@@ -20,6 +20,8 @@ export default function Footer() {
           <h4>Explore</h4>
           <Link href="/#variants">Variants (L1–L4)</Link>
           <Link href="/#collection">All models</Link>
+          <Link href="/#logo-glow">Logo Glow</Link>
+          <Link href="/#gift-sets">Gift Sets</Link>
           <Link href="/#custom">Corporate gifting</Link>
           <Link href="/#gallery">Gallery</Link>
         </div>

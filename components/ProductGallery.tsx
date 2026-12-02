@@ -31,6 +31,12 @@ export default function ProductGallery({ files, alt }: { files: string[]; alt: s
           // eslint-disable-next-line @next/next/no-img-element
           <img src={src} className="pd-media pd-photo" alt={alt} />
         )}
+        <a href={src} download={current} className="pd-stage-dl" aria-label={`Download this ${isVideoFile(current) ? "video" : "photo"}`}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
+            <path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" />
+          </svg>
+          Download {isVideoFile(current) ? "video" : "photo"}
+        </a>
       </div>
       {files.length > 1 ? (
         <div className="pd-thumbs">
